@@ -10,7 +10,7 @@ COPY client/ ./
 RUN npm run build
 
 # ── 2. Python dependencies (cached unless pyproject.toml changes) ──────────
-FROM python:3.12-slim AS python-deps
+FROM python:3.15-slim AS python-deps
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /build
 COPY pyproject.toml README.md ./
@@ -20,7 +20,7 @@ RUN python -m venv /opt/venv \
     && /opt/venv/bin/pip install .
 
 # ── 3. Runtime ─────────────────────────────────────────────────────────────
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PATH="/opt/venv/bin:$PATH" \
